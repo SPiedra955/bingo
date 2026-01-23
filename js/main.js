@@ -23,9 +23,20 @@ window.onload = function () {
   renderNumbers(cpuNumbers, "bingoNumbersCpu");
 };
 
-// Generamos un número random y lo añadimos al panel
-function generateRandom() {
+// Iniciamos el array donde guardaremos los números que nos saldrán
+let panel = [];
+
+function start() {
   let randomNumber = Math.floor(Math.random() * 90);
-  console.log(randomNumber);
-  return randomNumber;
+  if (!panel.includes(randomNumber)) {
+    // Comprobramos que no este el número dentro del array y lo añadimos
+    panel.push(randomNumber);
+  }
+  // Vaciamos el id panel para que cada vez que lo llamemos lo sobrescribamos
+  let panelDiv = document.getElementById("panel");
+  panelDiv.innerHTML = "";
+  for (let element of panel) {
+    panelDiv.innerHTML += `<div class="bingoCells">${element}</div>`;
+  }
+  return panel;
 }
