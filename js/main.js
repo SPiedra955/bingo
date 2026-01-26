@@ -96,6 +96,7 @@ function whoWins(playerArray, panelArray, player) {
       counter++;
       if (counter === 15) {
         openModal(player);
+        launchConfetti();
         return;
       }
     }
@@ -103,31 +104,27 @@ function whoWins(playerArray, panelArray, player) {
 }
 
 function launchConfetti() {
-  // Función auto ejecutable
-  (function () {
-    // Primera llamada a la función `confetti`
-    confetti({
-      particleCount: 120, // Cantidad de partículas de confetti generadas
-      angle: 60, // Ángulo en grados hacia donde se dispersará el confetti
-      spread: 100, // Amplitud del área de dispersión del confetti
-      origin: { x: 0.5, y: 0.5 }, // Punto de origen: centro de la pantalla (50% x, 50% y)
-      colors: ["#ff6f61", "#4a90e2", "#50c878"], // Colores del confetti (rojo, azul y verde)
-    });
+  // Primera llamada a la función `confetti`
+  confetti({
+    particleCount: 120, // Cantidad de partículas de confetti generadas
+    angle: 60, // Ángulo en grados hacia donde se dispersará el confetti
+    spread: 100, // Amplitud del área de dispersión del confetti
+    origin: { x: 0.5, y: 0.5 }, // Punto de origen: centro de la pantalla (50% x, 50% y)
+    colors: ["#ff6f61", "#4a90e2", "#50c878"], // Colores del confetti (rojo, azul y verde)
+  });
 
-    // Segunda llamada a la función `confetti` con ajustes similares
-    confetti({
-      particleCount: 120, // Misma cantidad de partículas
-      angle: 120, // Ángulo en grados hacia el lado opuesto (dirección inversa)
-      spread: 100, // Misma amplitud del área de dispersión
-      origin: { x: 0.5, y: 0.5 }, // Mismo punto de origen: centro de la pantalla
-      colors: ["#ff6f61", "#4a90e2", "#50c878"], // Misma combinación de colores
-    });
-  })();
+  // Segunda llamada a la función `confetti` con ajustes similares
+  confetti({
+    particleCount: 120, // Misma cantidad de partículas
+    angle: 120, // Ángulo en grados hacia el lado opuesto (dirección inversa)
+    spread: 100, // Misma amplitud del área de dispersión
+    origin: { x: 0.5, y: 0.5 }, // Mismo punto de origen: centro de la pantalla
+    colors: ["#ff6f61", "#4a90e2", "#50c878"], // Misma combinación de colores
+  });
 }
 
 // --- INICIALIZACIÓN ---
 window.onload = function () {
   renderNumbers(userNumbers, "bingoNumbersPlayer");
   renderNumbers(cpuNumbers, "bingoNumbersCpu");
-  launchConfetti();
 };
