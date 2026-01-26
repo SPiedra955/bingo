@@ -1,15 +1,17 @@
-let userNumbers = [];
-let cpuNumbers = [];
-
-// Creamos dos arrays vacías y le generamos números randoms
-if (userNumbers.length <= 0 || cpuNumbers.length <= 0) {
-  for (let i = 0; i < 15; i++) {
-    let randomNumber = Math.floor(Math.random() * 90) + 1;
-    let randomNumber2 = Math.floor(Math.random() * 90) + 1;
-    userNumbers.push(randomNumber);
-    cpuNumbers.push(randomNumber2);
+// Función para generar números randoms únicos
+function generateUniqueNumbers(elements) {
+  let randomNumber;
+  let uniqueElements = [];
+  while (uniqueElements.length < elements) {
+    randomNumber = Math.floor(Math.random() * 90) + 1;
+    if (!uniqueElements.includes(randomNumber)) {
+      uniqueElements.push(randomNumber);
+    }
   }
+  return uniqueElements;
 }
+let userNumbers = generateUniqueNumbers(15);
+let cpuNumbers = generateUniqueNumbers(15);
 
 // Función para asignar los números aleatorios a los cartones
 function renderNumbers(arr, containerId) {
@@ -19,6 +21,7 @@ function renderNumbers(arr, containerId) {
     numberInCard.innerHTML += `<div class="bingoCells">${number}</div>`;
   }
 }
+
 let panel = []; // Iniciamos el array donde guardaremos los números que nos saldrán
 
 function start() {
@@ -59,15 +62,43 @@ function checkNumbers(arr1, arr2, containerId) {
   }
 }
 
+function openModal(whoWins) {
+  // Variables para seleccionar el modal y su contenido
+  let modal = document.getElementById("myModal");
+
+  // Seleccionamos el <span> que cierra el modal
+  let span = document.getElementsByClassName("close")[0];
+
+  // Función auto ejecutable
+  (function () {
+    let modalContent = document.getElementById("modalContent");
+    modalContent.innerHTML = `<div class="modalStyle">Congrats ${whoWins} wins!</div>`;
+    modal.style.display = "block";
+  })();
+
+  // al clickar <span> (x), se cierra el modal
+  span.onclick = function () {
+    modal.style.display = "none";
+  };
+
+  // Cuando el usuario clicka cierra el modal
+  window.onclick = function (event) {
+    if (event.target == modal) {
+      modal.style.display = "none";
+    }
+  };
+}
+
 function whoWins(playerArray, panelArray, player) {
   let counter = 0;
   for (let number of panelArray) {
     if (playerArray.includes(number)) {
-      counter += 1;
+      counter++;
+      if (counter === 15) {
+        openModal(player);
+        return;
+      }
     }
-  }
-  if (counter === 15) {
-    window.alert(`Ha ganado ${player}`);
   }
 }
 
